@@ -1,0 +1,189 @@
+/* 底部面板。浅色框架首页和猫猫直播间共用，深色只用于猫猫直播间。
+   数值见 app-ui-spec/SPEC.md 总则 G.4 和第二篇 3.10。 */
+:root {
+  /* 通用 */
+  --panel-dim: rgb(0 0 0 / 0.3);                 /* 面板后面的全屏遮罩 */
+  --panel-radius: 16px;                          /* 上两角 */
+  --panel-top-gap: 88px;                         /* 面板顶边离视口顶的最小距离，决定最大高度 */
+  --panel-slot-min-height: 140px;                /* 灰色素材图区域的最低高度 */
+  --panel-blur-light: 4px;                       /* 浅色面板的背景模糊。设计稿是 12（换算 CSS 6px），先调到 4px */
+  --panel-blur-dark: 6px;                        /* 深色面板的背景模糊，设计稿 12，CSS 取一半 */
+  --panel-shadow: 0 -2px 10px rgb(0 0 0 / 0.08); /* 带「主标题」的几种面板 */
+  --panel-btn-h: 48px;
+  --panel-btn-radius: 30px;
+  --panel-spring-omega: 0.016;                   /* 打开弹簧，周期约 390ms，阻尼比 0.82 */
+  --panel-spring-zeta: 0.82;
+
+  /* 浅色 */
+  --panel-surface: rgb(255 255 255 / 0.94);
+  --panel-handle-tab: #D8D8D8;                   /* 含切换 tab、无标题 */
+  --panel-handle: rgb(41 41 41 / 0.1);           /* 其余 */
+  --panel-title: #292929;
+  --panel-title-xl: #000000;                     /* 正文文案 */
+  --panel-subtitle-xl: rgb(0 0 0 / 0.4);         /* 副标题（大） */
+  --panel-subtitle: rgb(41 41 41 / 0.5);         /* 主副标题的副标题（小） */
+  --panel-tab-on: #242729;
+  --panel-tab-off: #879099;
+  --panel-tab-line: #242729;
+  --panel-divider: rgb(216 216 216 / 0.25);
+  --panel-slot: #D9D9D9;                         /* 素材图范围 */
+  --panel-slot-image: #DCDCDC;                   /* 含主标题图片的两种 */
+  --panel-slot-note: rgb(0 0 0 / 0.4);
+  --panel-btn: #2F2F30;
+  --panel-btn-text: #FFFFFF;
+  --panel-home-bar: #434343;                     /* 带「主标题」的几种 */
+  --panel-home-bar-soft: rgb(0 0 0 / 0.06);      /* 主副标题的几种 */
+
+  /* 深色（只用于猫猫直播间） */
+  --panel-dark-surface: rgb(32 34 37 / 0.9);
+  --panel-dark-surface-menu: #181B1F;            /* 猫屋管理 */
+  --panel-dark-handle: #3F4448;
+  --panel-dark-handle-menu: rgb(255 255 255 / 0.3);
+  --panel-dark-title: #FFFFFF;
+  --panel-dark-title-menu: rgb(255 255 255 / 0.9);
+  --panel-dark-subtitle: rgb(255 255 255 / 0.5);
+  --panel-dark-tab-on: #FFFFFF;
+  --panel-dark-tab-off: rgb(255 255 255 / 0.5);
+  --panel-dark-tab-line: #FFFFFF;
+  --panel-dark-divider: rgb(255 255 255 / 0.1);
+  --panel-dark-slot: #484848;
+  --panel-dark-slot-note: rgb(255 255 255 / 0.4);
+  --panel-dark-btn: #2F2F30;
+  --panel-dark-btn-stroke: #FFFFFF;              /* 描边按钮，内描边 1px */
+  --panel-dark-btn-gradient: linear-gradient(98deg, #A9F7A6, #F3EC7A);
+  --panel-dark-btn-gradient-text: #292929;
+  --panel-dark-home-bar-menu: rgb(255 255 255 / 0.3);
+  --panel-menu-row-h: 52px;
+  --panel-menu-line: rgb(41 41 41 / 0.5);        /* 0.5px #292929，写成 1px 半透明 */
+  --panel-menu-text: #FFFFFF;
+  --panel-menu-text-sub: rgb(255 255 255 / 0.5);
+  --panel-menu-text-dim: rgb(255 255 255 / 0.3);
+  --panel-switch-track: #E8E8E8;
+  --panel-switch-knob: #FFFFFF;
+  --panel-switch-on: #FFDB29;                    /* 开关打开时的底色 */
+  --panel-dot: linear-gradient(#FA5C4F, #F62B53);
+}
+
+.pn-layer { position: absolute; inset: 0; z-index: 100; pointer-events: none; overflow: hidden; }
+.pn-layer.is-open { pointer-events: auto; }
+.pn-dim { position: absolute; inset: 0; background: var(--panel-dim); opacity: 0; touch-action: none; }
+
+.pn-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  max-height: calc(100% - var(--panel-top-gap));
+  display: flex; flex-direction: column;
+  border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+  overflow: hidden; will-change: transform;
+  background: var(--s-surface);
+  -webkit-backdrop-filter: blur(var(--s-blur)); backdrop-filter: blur(var(--s-blur));
+  font-family: "PingFang SC", -apple-system, "Helvetica Neue", sans-serif;
+  color: var(--s-title);
+  -webkit-font-smoothing: antialiased;
+}
+.pn-sheet * { box-sizing: border-box; }
+.pn-sheet :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pn-sheet h2, .pn-sheet p { margin: 0; font-weight: inherit; white-space: normal; }   /* 直播间页面有全局的 p { white-space: nowrap }，这里要覆盖掉 */
+
+/* 两套配色 */
+.pn-light {
+  --s-blur: var(--panel-blur-light);
+  --s-surface: var(--panel-surface); --s-title: var(--panel-title); --s-sub: var(--panel-subtitle);
+  --s-handle: var(--panel-handle); --s-tab-on: var(--panel-tab-on); --s-tab-off: var(--panel-tab-off);
+  --s-tab-line: var(--panel-tab-line); --s-divider: var(--panel-divider);
+  --s-slot: var(--panel-slot); --s-slot-note: var(--panel-slot-note);
+  --s-btn: var(--panel-btn); --s-btn-text: var(--panel-btn-text);
+}
+.pn-dark {
+  --s-blur: var(--panel-blur-dark);
+  --s-surface: var(--panel-dark-surface); --s-title: var(--panel-dark-title); --s-sub: var(--panel-dark-subtitle);
+  --s-handle: var(--panel-dark-handle); --s-tab-on: var(--panel-dark-tab-on); --s-tab-off: var(--panel-dark-tab-off);
+  --s-tab-line: var(--panel-dark-tab-line); --s-divider: var(--panel-dark-divider);
+  --s-slot: var(--panel-dark-slot); --s-slot-note: var(--panel-dark-slot-note);
+  --s-btn: var(--panel-dark-btn); --s-btn-text: #FFFFFF;
+}
+
+/* 部件 */
+.pn-glow { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; background-position: 0 0; background-size: 100% 100%; background-repeat: no-repeat; }
+.pn-light .pn-glow { height: 261px; background-image: url("assets/panel-glow-light.png"); }
+.pn-dark .pn-glow { height: 200px; background-image: url("assets/panel-glow-dark.png"); }
+.pn-head { position: relative; flex: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pn-handle { position: absolute; left: 50%; margin-left: -21.5px; width: 43px; height: 4px; border-radius: 2px; background: var(--s-handle); top: 9px; }
+.pn-close { position: absolute; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  right: calc(var(--close-r) + var(--close-s) / 2 - 22px); top: calc(var(--close-t) + var(--close-s) / 2 - 22px); }
+.pn-close svg { display: block; }
+.pn-body { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pn-body::-webkit-scrollbar { display: none; }
+.pn-foot { position: relative; flex: none; }
+.pn-slot { min-height: var(--panel-slot-min-height); overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--s-slot); color: var(--s-slot-note); font: 400 14px/20px "PingFang SC", sans-serif; }
+.pn-btn { display: block; width: 100%; height: var(--panel-btn-h); border-radius: var(--panel-btn-radius); background: var(--s-btn); color: var(--s-btn-text); font: 600 16px/22px "PingFang SC", sans-serif; text-align: center; }
+.pn-dark .pn-btn.pn-btn-outline { box-shadow: inset 0 0 0 1px var(--panel-dark-btn-stroke); }
+.pn-dark .pn-btn.pn-btn-gradient { background: var(--panel-dark-btn-gradient); color: var(--panel-dark-btn-gradient-text); }
+.pn-home { position: absolute; left: 50%; margin-left: -67px; width: 134px; height: 5px; border-radius: 3px; pointer-events: none; }
+
+/* 含切换 tab */
+.pn-tabs .pn-head { height: 81px; }                /* 65 的标题行 + 16 的上边距：滚动时内容被裁在这条线下面 */
+.pn-tabs .pn-tab { position: absolute; top: 27px; height: 20px; font: 500 14px/20px "PingFang SC", sans-serif; color: var(--s-tab-off); white-space: nowrap; }
+.pn-tabs .pn-tab::before { content: ""; position: absolute; inset: -12px -14px; }
+.pn-tabs .pn-tab.is-on { font-weight: 600; color: var(--s-tab-on); }
+.pn-tabs .pn-tab-line { position: absolute; top: 63px; left: 0; height: 2px; background: var(--s-tab-line); transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.3, 1), width 0.22s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.pn-tabs .pn-divider { position: absolute; left: 0; right: 0; top: 64px; height: 1px; background: var(--s-divider); }
+.pn-light.pn-tabs { --s-handle: var(--panel-handle-tab); --close-s: 22px; --close-r: 19px; --close-t: 26px; }
+.pn-dark.pn-tabs { --close-s: 24px; --close-r: 18px; --close-t: 25px; }
+.pn-tabs .pn-body { padding: 0 16px 0; }
+
+/* 正文文案 + 副标题 + 底部按钮吸底 */
+.pn-text-action .pn-head { padding: 20px 0 18px 26px; }
+.pn-text-action .pn-title-xl { font: 600 20px/28px "PingFang SC", sans-serif; color: var(--panel-title-xl); }
+.pn-dark.pn-text-action .pn-title-xl { color: var(--panel-dark-title); }
+.pn-text-action .pn-sub-xl { margin-top: 6px; width: 310px; font: 400 16px/22px "PingFang SC", sans-serif; color: var(--panel-subtitle-xl); }
+.pn-dark.pn-text-action .pn-sub-xl { color: var(--panel-dark-subtitle); }
+.pn-text-action .pn-body { padding: 0 16px 0; }
+.pn-text-action .pn-foot { padding: 22px 29px 42px 26px; }
+
+/* 无标题 + 底部按钮 */
+.pn-notitle-action .pn-head { height: 29px; }      /* 13 + 16 */
+.pn-light.pn-notitle-action { --s-handle: var(--panel-handle-tab); }
+.pn-notitle-action .pn-body { padding: 0 20px 0; }
+.pn-notitle-action .pn-foot { padding: 20px 24px 36px; }
+
+/* 主副标题（氛围图在顶部） */
+.pn-hero { --close-s: 24px; --close-r: 16px; --close-t: 24px; }
+.pn-hero .pn-head { padding-top: 24px; padding-bottom: 12px; }
+.pn-hero .pn-handle { top: 8px; }
+.pn-hero .pn-title { height: 24px; text-align: center; font: 500 16px/24px "PingFang SC", sans-serif; letter-spacing: 0.04px; color: var(--s-title); }
+.pn-hero .pn-sub { margin: 8px 24px 0; text-align: center; font: 400 12px/20px "PingFang SC", sans-serif; letter-spacing: -0.22px; color: var(--s-sub); }
+.pn-hero .pn-body { padding: 0 24px 42px; }
+.pn-hero.pn-hero-action .pn-body { padding-bottom: 0; }
+.pn-hero.pn-hero-action .pn-foot { padding: 20px 24px 36px; }
+.pn-hero .pn-home { bottom: 8px; background: var(--panel-home-bar-soft); }
+
+/* 主标题（靠左 / 居中）+ 素材图 */
+.pn-title-sheet { --close-s: 22px; --close-r: 19px; --close-t: 26px; box-shadow: var(--panel-shadow); }
+.pn-title-sheet .pn-head { height: 63px; }
+.pn-title-sheet .pn-title-row { position: absolute; top: 27px; left: 26px; font: 500 16px/22px "PingFang SC", sans-serif; color: var(--s-title); white-space: nowrap; }
+.pn-title-sheet.pn-center .pn-title-row { left: 0; right: 0; text-align: center; }
+.pn-title-sheet .pn-body { padding: 0 20px 46px; }
+.pn-title-sheet .pn-slot { background: var(--panel-slot-image); }
+.pn-dark.pn-title-sheet .pn-slot { background: var(--panel-dark-slot); }
+.pn-title-sheet .pn-home { bottom: 7px; background: var(--panel-home-bar); border-radius: 100px; }
+
+/* 猫屋管理（深色，一个具体场景：菜单列表） */
+.pn-menu { --s-surface: var(--panel-dark-surface-menu); --s-handle: var(--panel-dark-handle-menu); --close-s: 22px; --close-r: 16px; --close-t: 27px; }
+.pn-menu .pn-head { height: 58px; }
+.pn-menu .pn-handle { top: 8px; }
+.pn-menu .pn-title-menu { position: absolute; top: 26px; left: 0; right: 0; text-align: center; font: 600 16px/24px "PingFang SC", sans-serif; letter-spacing: 0.04px; color: var(--panel-dark-title-menu); }
+.pn-menu .pn-body { padding: 0 24px 34px; }
+.pn-menu .pn-row { display: flex; align-items: center; justify-content: space-between; height: var(--panel-menu-row-h); border-bottom: 1px solid var(--panel-menu-line); font: 400 14px/20px "PingFang SC", sans-serif; color: var(--panel-menu-text); }
+.pn-menu .pn-row:last-child { border-bottom: 0; }
+.pn-menu .pn-row-label { position: relative; white-space: nowrap; }
+.pn-menu .pn-row-right { display: flex; align-items: center; margin-right: 10px; }
+.pn-menu .pn-row-right svg { display: block; }
+.pn-menu .pn-row-note { margin-right: 12px; color: var(--panel-menu-text-sub); }
+.pn-menu .pn-row-dim { color: var(--panel-menu-text-dim); }
+.pn-menu .pn-dot { position: absolute; top: 0; right: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--panel-dot); }
+.pn-menu .pn-switch { position: relative; flex: none; width: 40px; height: 24px; border-radius: 100px; background: var(--panel-switch-track); transition: background-color 0.2s ease; }
+.pn-menu .pn-switch::before { content: ""; position: absolute; inset: -10px; }
+.pn-menu .pn-switch::after { content: ""; position: absolute; left: 1px; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--panel-switch-knob); transition: transform 0.2s ease; }
+.pn-menu .pn-switch.is-on { background: var(--panel-switch-on); }
+.pn-menu .pn-switch.is-on::after { transform: translateX(16px); }
+.pn-menu .pn-home { bottom: 5px; background: var(--panel-dark-home-bar-menu); border-radius: 100px; }

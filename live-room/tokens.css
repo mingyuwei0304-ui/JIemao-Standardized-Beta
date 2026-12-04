@@ -1,0 +1,151 @@
+/* 街猫 App UI 视觉规范 v2.9（2026-12-01）第二篇 猫猫直播间 样式变量，说明见 ../app-ui-spec/SPEC.md */
+:root {
+  /* 背景与表面 */
+  --bg-base: #181B1F;
+  --bg-photo-blur: 80px;
+  --bg-photo-overlay: rgb(0 0 0 / 0.56);
+  --video-shade: linear-gradient(1.21deg, #000000 4.7%, rgb(0 0 0 / 0) 80.6%);
+  --video-shade-opacity: 0.66;
+  --surface-card: rgb(255 255 255 / 0.10);
+  --surface-chat: rgb(12 13 15 / 0.20);
+  --surface-dark: rgb(0 0 0 / 0.20);
+  --surface-join: rgb(255 255 255 / 0.12);
+  --surface-input: rgb(255 255 255 / 0.08);
+  --surface-action: rgb(255 255 255 / 0.16);
+  /* 底部 tab 胶囊：两层形状叠加，用法见 ../app-ui-spec/SPEC.md 第二篇 4.3 */
+  --tab-blur: 8px;
+  --tab-a1: rgb(255 255 255 / 0.06);        /* mix-blend-mode: lighten */
+  --tab-a2: rgb(191 191 191 / 0.10);        /* mix-blend-mode: darken */
+  --tab-b: rgb(0 0 0 / 0.10);               /* mix-blend-mode: multiply */
+  --tab-b-glow: inset 0 40px 10px -40px #282828, inset 0 -40px 10px -40px #282828;   /* mix-blend-mode: plus-lighter */
+  --tab-rim: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(255 255 255 / 0.11);
+  --home-indicator: rgb(255 255 255 / 0.20);
+
+  /* 品牌与功能色 */
+  --brand-gradient: linear-gradient(90deg, #D6FDCD 0%, #FFF8C8 100%);
+  --float-fill: linear-gradient(90deg, rgb(201 255 207 / 0.2) 33.333%, rgb(255 248 200 / 0.2) 100%);
+  --float-blur: 6px;
+  --float-stroke: 0 0 0 1px rgb(216 253 206 / 0.34);      /* 外描边，用 box-shadow */
+  --card-stroke: 1px solid rgb(222 252 205 / 0.34);       /* 内描边，用 border */
+  --assistant-fill: linear-gradient(90deg, rgb(213 254 218 / 0.15), rgb(255 248 215 / 0.15));
+  --assistant-text: linear-gradient(90deg, #DEFFD1, #FFF8C8);
+  --rainbow-text: linear-gradient(93.43deg, #FFB8B8 0%, #FFE0B7 49.65%, #FFF1A4 101.24%);
+  --badge-red: linear-gradient(111.25deg, #FA5C4F 0%, #F62B53 100%);
+  --tab-indicator: #FFCE0C;
+  --tag-green: #389C63;
+  --tag-blue: #607CEF;
+  --fan-red: linear-gradient(107.44deg, #CC4F34 4.8%, #C11F49 98.1%);
+  --fan-gold: linear-gradient(111deg, #FFCD4C, #C78C47);  /* 整体不透明度 0.38 */
+  --fan-gold-opacity: 0.38;
+  --fan-mint: rgb(157 192 182 / 0.30);
+
+  /* 文字色 */
+  --text-1: #FFFFFF;
+  --text-guard: rgb(255 255 255 / 0.80);
+  --text-2: rgb(255 255 255 / 0.60);
+  --text-3: rgb(255 255 255 / 0.50);
+  --text-4: rgb(255 255 255 / 0.40);
+  --text-chat: #EBEBEB;
+  --text-chat-name: rgb(235 235 235 / 0.50);
+  --text-on-brand: #292929;
+  --text-fan: #FFF3E5;
+  --text-rainbow-name: #FFE9BA;
+  --text-link: #708CFF;
+
+  /* 字体 */
+  --font-body: "PingFang SC", -apple-system, sans-serif;
+  --font-brand: "Alimama FangYuanTi VF", "PingFang SC", sans-serif;
+  --ls-chrome-regular-small: -0.22px;   /* PingFang 400、10 到 13px 在 Chrome 中的字距 */
+
+  /* 常用尺寸 */
+  --page-margin: 12px;
+  --radius-chat: 8px;
+  --radius-card: 12px;
+  --chat-gap: 2px;
+  --card-gap: 8px;
+
+  /* 动效参数（说明见 ../app-ui-spec/SPEC.md 第二篇 第 6 节，实现见 motion.js） */
+  --rb-dim: 110px;               /* 橡皮筋最大越界 */
+  --rb-c: 0.55;                  /* 橡皮筋系数：越界 = (1 - 1 / (c * d / dim + 1)) * dim */
+  --hs-spring-omega: 0.014;      /* 横向回弹弹簧，单位 1/ms，周期约 450ms */
+  --hs-spring-zeta: 0.72;
+  --hs-inertia-tau: 325ms;       /* 横向惯性衰减时间常数 */
+  --tab-spring-omega: 0.018;     /* tab 展开收起弹簧，周期约 350ms */
+  --tab-spring-zeta: 0.62;
+  --tab-fade-end: 0.45;          /* 文字在进度 0 到 0.45 内淡出，角标和红点不淡出 */
+  --tab-collapse-down: 8px;      /* 向下滚动累计多少收起，收起后一直保持 */
+  --tab-expand-up: 6px;          /* 向上滚动累计多少才展开 */
+  --tab-sel-spring-omega: 0.014; /* 点击入口时选中块滑动的弹簧，周期约 450ms */
+  --tab-sel-spring-zeta: 0.72;
+  --tab-sel-inset: 3px;          /* 选中块离胶囊左右边缘的最小距离 */
+  --tab-arrive-delay: 120ms;     /* 从收起样式切页：新页先停在收起样式，再弹性展开 */
+  --pg-spring-omega: 0.015;       /* 翻页吸附弹簧，周期约 420ms */
+  --pg-spring-zeta: 0.9;
+  --pg-flip-distance: 0.2;       /* 位移超过视口高度的 20% 翻页 */
+  --pg-flip-velocity: 0.4px;     /* 或松手速度超过 0.4px/ms 翻页 */
+}
+
+/* 底部面板（浅色见总则 G.4，深色见第二篇 3.10） */
+:root {
+  /* 通用 */
+  --panel-dim: rgb(0 0 0 / 0.3);                 /* 面板后面的全屏遮罩 */
+  --panel-radius: 16px;                          /* 上两角 */
+  --panel-top-gap: 88px;                         /* 面板顶边离视口顶的最小距离，决定最大高度 */
+  --panel-slot-min-height: 140px;                /* 灰色素材图区域的最低高度 */
+  --panel-blur-light: 4px;                       /* 浅色面板的背景模糊。设计稿是 12（换算 CSS 6px），先调到 4px */
+  --panel-blur-dark: 6px;                        /* 深色面板的背景模糊，设计稿 12，CSS 取一半 */
+  --panel-shadow: 0 -2px 10px rgb(0 0 0 / 0.08); /* 带「主标题」的几种面板 */
+  --panel-btn-h: 48px;
+  --panel-btn-radius: 30px;
+  --panel-spring-omega: 0.016;                   /* 打开弹簧，周期约 390ms，阻尼比 0.82 */
+  --panel-spring-zeta: 0.82;
+
+  /* 浅色 */
+  --panel-surface: rgb(255 255 255 / 0.94);
+  --panel-handle-tab: #D8D8D8;                   /* 含切换 tab、无标题 */
+  --panel-handle: rgb(41 41 41 / 0.1);           /* 其余 */
+  --panel-title: #292929;
+  --panel-title-xl: #000000;                     /* 正文文案 */
+  --panel-subtitle-xl: rgb(0 0 0 / 0.4);         /* 副标题（大） */
+  --panel-subtitle: rgb(41 41 41 / 0.5);         /* 主副标题的副标题（小） */
+  --panel-tab-on: #242729;
+  --panel-tab-off: #879099;
+  --panel-tab-line: #242729;
+  --panel-divider: rgb(216 216 216 / 0.25);
+  --panel-slot: #D9D9D9;                         /* 素材图范围 */
+  --panel-slot-image: #DCDCDC;                   /* 含主标题图片的两种 */
+  --panel-slot-note: rgb(0 0 0 / 0.4);
+  --panel-btn: #2F2F30;
+  --panel-btn-text: #FFFFFF;
+  --panel-home-bar: #434343;                     /* 带「主标题」的几种 */
+  --panel-home-bar-soft: rgb(0 0 0 / 0.06);      /* 主副标题的几种 */
+
+  /* 深色（只用于猫猫直播间） */
+  --panel-dark-surface: rgb(32 34 37 / 0.9);
+  --panel-dark-surface-menu: #181B1F;            /* 猫屋管理 */
+  --panel-dark-handle: #3F4448;
+  --panel-dark-handle-menu: rgb(255 255 255 / 0.3);
+  --panel-dark-title: #FFFFFF;
+  --panel-dark-title-menu: rgb(255 255 255 / 0.9);
+  --panel-dark-subtitle: rgb(255 255 255 / 0.5);
+  --panel-dark-tab-on: #FFFFFF;
+  --panel-dark-tab-off: rgb(255 255 255 / 0.5);
+  --panel-dark-tab-line: #FFFFFF;
+  --panel-dark-divider: rgb(255 255 255 / 0.1);
+  --panel-dark-slot: #484848;
+  --panel-dark-slot-note: rgb(255 255 255 / 0.4);
+  --panel-dark-btn: #2F2F30;
+  --panel-dark-btn-stroke: #FFFFFF;              /* 描边按钮，内描边 1px */
+  --panel-dark-btn-gradient: linear-gradient(98deg, #A9F7A6, #F3EC7A);
+  --panel-dark-btn-gradient-text: #292929;
+  --panel-dark-home-bar-menu: rgb(255 255 255 / 0.3);
+  --panel-menu-row-h: 52px;
+  --panel-menu-line: rgb(41 41 41 / 0.5);        /* 0.5px #292929，写成 1px 半透明 */
+  --panel-menu-text: #FFFFFF;
+  --panel-menu-text-sub: rgb(255 255 255 / 0.5);
+  --panel-menu-text-dim: rgb(255 255 255 / 0.3);
+  --panel-switch-track: #E8E8E8;
+  --panel-switch-knob: #FFFFFF;
+  --panel-switch-on: #FFDB29;                    /* 开关打开时的底色 */
+  --panel-dot: linear-gradient(#FA5C4F, #F62B53);
+}

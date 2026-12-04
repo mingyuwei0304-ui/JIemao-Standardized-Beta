@@ -1,0 +1,122 @@
+/* 街猫 App UI 视觉规范 v2.9（2026-12-01）第一篇 首页 样式变量，说明见 ../app-ui-spec/SPEC.md */
+:root {
+  /* 背景与表面 */
+  --bg-page: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-card-stroke: 1px solid rgb(41 41 41 / 0.05);      /* 设计稿 #292929 10% 0.5px */
+  --surface-card-shadow: 0 2px 10px rgb(0 0 0 / 0.05);
+  --surface-chip: #FFFFFF;
+  --surface-chip-stroke: 1px solid rgb(0 0 0 / 0.02);          /* 设计稿 #000000 4% 0.5px */
+  --surface-chip-on-stroke: 1px solid rgb(229 229 229 / 0.5);  /* 设计稿 #E5E5E5 0.5px */
+  --surface-alert: #F9F9F9;
+  --surface-alert-stroke: 1px solid rgb(234 234 234 / 0.5);    /* 设计稿 #EAEAEA 0.5px */
+  --surface-weak: rgb(0 0 0 / 0.03);
+  --surface-tag-gray: rgb(217 217 217 / 0.2);
+  --surface-dark-btn: #292929;
+  --surface-photo-pill: rgb(12 13 15 / 0.2);
+  --surface-photo-glass: rgb(255 255 255 / 0.05);              /* 加 backdrop-filter: blur(8px) */
+  --surface-track: rgb(255 255 255 / 0.5);                     /* 加 backdrop-filter: blur(6px) */
+  --surface-entry: linear-gradient(103.42deg, #F7F7F7, #F0F0F0);
+  --surface-fund: linear-gradient(107deg, #FFFBEB, #F5FFF7);
+  --surface-fund-stroke: linear-gradient(325deg, #DDF3DD, #FFEDBF);
+  --surface-feed-tint: linear-gradient(112deg, #A6F7B4 0%, rgb(243 236 122 / 0.95) 47%, rgb(204 242 123 / 0.95) 99%);  /* 整体 10%，叠在白底上 */
+  --surface-feed-stroke: linear-gradient(318deg, #FAEC81, #AEF096);  /* 整体 60% */
+  --surface-adopt: #FAFAFA;
+  --surface-adopt-stroke: 1px solid rgb(232 231 227 / 0.5);    /* 设计稿 #E8E7E3 0.5px */
+  --surface-adopt-tags: linear-gradient(160deg, #FFF9DB, #EFFFF2);
+  --surface-close: #E8E7E3;
+  --surface-statusbar: rgb(255 255 255 / 0.4);                   /* 加 backdrop-filter: blur(8px)，状态栏背景 */
+
+  /* 品牌与功能色 */
+  --brand-gradient: linear-gradient(122.54deg, #A6F7B4 0%, rgb(243 236 122 / 0.95) 100%);
+  --ring-gradient: linear-gradient(99deg, rgb(243 236 122 / 0.95), rgb(184 244 167 / 0.99));
+  --progress-gradient: linear-gradient(90deg, #A3F1A1, #F6EE6D);
+  --countdown-gradient: linear-gradient(177.44deg, rgb(255 142 174 / 0.8) 4.76%, rgb(255 112 122 / 0.8) 40.94%);
+  --tag-fed: rgb(169 247 166 / 0.5);
+  --tag-streak: rgb(243 233 122 / 0.5);
+  --tag-support: #E8FDD0;
+  --tab-selected: #EDEDED;                                     /* mix-blend-mode: multiply */
+
+  /* 文字色 */
+  --text-1: #292929;
+  --text-80: rgb(41 41 41 / 0.8);
+  --text-70: rgb(41 41 41 / 0.7);
+  --text-60: rgb(41 41 41 / 0.6);
+  --text-50: rgb(41 41 41 / 0.5);
+  --text-40: rgb(41 41 41 / 0.4);
+  --text-20: rgb(41 41 41 / 0.2);
+  --text-10: rgb(41 41 41 / 0.1);
+  --text-greet-sub: rgb(0 0 0 / 0.6);
+  --text-muted: #A09F99;
+  --text-on-photo: #FFFFFF;
+  --text-on-dark: #FDFDFD;
+  --text-nick: #86BA2B;
+  --text-support: #35521C;
+  --text-fed: #56BD52;
+  --text-streak: #EDAD18;
+
+  /* 字体 */
+  --font-body: "PingFang SC", -apple-system, sans-serif;
+  --font-title: "Alimama FangYuanTi VF", "PingFang SC", sans-serif;
+  --ls-chrome-regular-small: -0.22px;   /* PingFang 400、10 到 13px 在 Chrome 中的字距 */
+
+  /* 常用尺寸 */
+  --page-margin: 12px;
+  --radius-card: 16px;
+  --radius-alert: 12px;
+  --radius-weak: 4px;
+  --adopt-count: 5;              /* 领养卡片张数 */
+  --adopt-pitch: 168.3px;        /* 领养卡片相邻中心间距，未成为守护人；成为守护人 167px */
+
+  /* 动效参数（说明见 ../app-ui-spec/SPEC.md 第一篇 第 6 节，实现见 motion.js） */
+  --rb-dim: 110px;               /* 橡皮筋最大越界 */
+  --rb-c: 0.55;                  /* 橡皮筋系数：越界 = (1 - 1 / (c * d / dim + 1)) * dim */
+  --hs-spring-omega: 0.014;      /* 横向回弹弹簧，单位 1/ms，周期约 450ms */
+  --hs-spring-zeta: 0.72;
+  --hs-inertia-tau: 325ms;       /* 横向惯性衰减时间常数 */
+  --tab-spring-omega: 0.018;     /* tab 展开收起弹簧，周期约 350ms */
+  --tab-spring-zeta: 0.62;
+  --tab-fade-end: 0.45;          /* 文字、角标在进度 0 到 0.45 内淡出 */
+  --tab-collapse-down: 8px;      /* 向下滚动累计多少收起，收起后一直保持 */
+  --tab-expand-up: 6px;          /* 向上滚动累计多少才展开 */
+  --tab-sel-spring-omega: 0.014; /* 点击入口时选中块滑动的弹簧，周期约 450ms */
+  --tab-sel-spring-zeta: 0.72;
+  --tab-sel-inset: 3px;          /* 选中块离胶囊左右边缘的最小距离 */
+  --tab-arrive-delay: 120ms;     /* 从收起样式切页：新页先停在收起样式，再弹性展开 */
+}
+
+/* 底部面板（浅色，见 ../app-ui-spec/SPEC.md 总则 G.4） */
+:root {
+  /* 通用 */
+  --panel-dim: rgb(0 0 0 / 0.3);                 /* 面板后面的全屏遮罩 */
+  --panel-radius: 16px;                          /* 上两角 */
+  --panel-top-gap: 88px;                         /* 面板顶边离视口顶的最小距离，决定最大高度 */
+  --panel-slot-min-height: 140px;                /* 灰色素材图区域的最低高度 */
+  --panel-blur-light: 4px;                       /* 浅色面板的背景模糊。设计稿是 12（换算 CSS 6px），先调到 4px */
+  --panel-shadow: 0 -2px 10px rgb(0 0 0 / 0.08); /* 带「主标题」的几种面板 */
+  --panel-btn-h: 48px;
+  --panel-btn-radius: 30px;
+  --panel-spring-omega: 0.016;                   /* 打开弹簧，周期约 390ms，阻尼比 0.82 */
+  --panel-spring-zeta: 0.82;
+
+  /* 浅色 */
+  --panel-surface: rgb(255 255 255 / 0.94);
+  --panel-handle-tab: #D8D8D8;                   /* 含切换 tab、无标题 */
+  --panel-handle: rgb(41 41 41 / 0.1);           /* 其余 */
+  --panel-title: #292929;
+  --panel-title-xl: #000000;                     /* 正文文案 */
+  --panel-subtitle-xl: rgb(0 0 0 / 0.4);         /* 副标题（大） */
+  --panel-subtitle: rgb(41 41 41 / 0.5);         /* 主副标题的副标题（小） */
+  --panel-tab-on: #242729;
+  --panel-tab-off: #879099;
+  --panel-tab-line: #242729;
+  --panel-divider: rgb(216 216 216 / 0.25);
+  --panel-slot: #D9D9D9;                         /* 素材图范围 */
+  --panel-slot-image: #DCDCDC;                   /* 含主标题图片的两种 */
+  --panel-slot-note: rgb(0 0 0 / 0.4);
+  --panel-btn: #2F2F30;
+  --panel-btn-text: #FFFFFF;
+  --panel-home-bar: #434343;                     /* 带「主标题」的几种 */
+  --panel-home-bar-soft: rgb(0 0 0 / 0.06);      /* 主副标题的几种 */
+
+}
