@@ -1,6 +1,6 @@
 # JIemao Standardized Beta：街猫 App UI 规范
 
-街猫 App（手机端 375 × 812）的 UI 视觉规范，写成 Kiro 的 agent 能直接执行的形式：短规则、变量、组件数值、实现注意，加上动效和底部面板的参考代码。当前版本 v2.9（以 `app-ui-spec/SPEC.md` 顶部为准）。
+街猫 App（手机端 375 × 812）的 UI 视觉规范，写成 Kiro 的 agent 能直接执行的形式：短规则、变量、组件数值、实现注意，加上动效和底部面板的参考代码。当前版本 v2.10（以 `app-ui-spec/SPEC.md` 顶部为准）。
 
 ## 规范包含什么
 
